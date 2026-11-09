@@ -31,6 +31,6 @@ export function getXpForLevel(level: number): number | null {
 }
 
 export const RANK_TITLES: Record<Rank, string> = {
-  E: 'The Awakened', D: 'The Tested', C: 'The Disciplined',
-  B: 'The Forged', A: 'The Sovereign', S: 'The Transcendent',
+  E: 'O Desperto', D: 'O Provado', C: 'O Disciplinado',
+  B: 'O Forjado', A: 'O Soberano', S: 'O Transcendente',
 };
