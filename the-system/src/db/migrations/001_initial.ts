@@ -90,14 +90,14 @@ export const migration001: Migration = {
 
     const now = new Date().toISOString();
     const disciplines = [
-      ['RISE', 'Wake Before Dawn', 'Out of bed by 08:30. The day belongs to those who claim it first.', 'HARD', 50, 30, '08:30'],
-      ['REST', 'Night Silence', 'Phone down, lights off before 23:00. Recovery is strategy.', 'HARD', 50, 30, '23:00'],
-      ['NOURISH', 'Clean Fuel', 'One clean meal log. No processed poison. Your body is armor.', 'NORMAL', 25, 15, '23:59'],
-      ['SILENCE', 'The Silence Protocol', 'The war against the mind\'s weakest impulse. Streak is sacred.', 'LEGENDARY', 100, 0, null],
-      ['FORGE', 'Iron Temple', 'Lifting or cardio. The Iron Temple does not close.', 'HARD', 60, 35, '23:59'],
-      ['KNOWLEDGE', 'The Scroll', 'Minimum 10 pages of a real book read today.', 'NORMAL', 25, 15, '23:59'],
-      ['PRESENCE', 'The Veil', 'Instagram & TikTok under 30 minutes today. Auto-tracked.', 'NORMAL', 25, 15, '23:59'],
-      ['RITUAL', 'The Ritual', 'Daily skincare routine completed. Discipline in small things.', 'EASY', 10, 5, '23:59'],
+      ['RISE', 'Despertar Antes da Aurora', 'De pé até as 08:30. O dia pertence a quem o reclama primeiro.', 'HARD', 50, 30, '08:30'],
+      ['REST', 'Silêncio da Noite', 'Telefone de lado e luzes apagadas antes das 23:00. O descanso é estratégia.', 'HARD', 50, 30, '23:00'],
+      ['NOURISH', 'Sustento Puro', 'Um registro de refeição limpa. Nenhum veneno processado. O seu corpo é armadura.', 'NORMAL', 25, 15, '23:59'],
+      ['SILENCE', 'O Protocolo do Silêncio', 'A guerra contra o mais fraco dos impulsos da mente. A sequência é sagrada.', 'LEGENDARY', 100, 0, null],
+      ['FORGE', 'Templo de Ferro', 'Treino de força ou cardio. O Templo de Ferro jamais fecha as suas portas.', 'HARD', 60, 35, '23:59'],
+      ['KNOWLEDGE', 'O Pergaminho', 'No mínimo 10 páginas de um livro de verdade lidas hoje.', 'NORMAL', 25, 15, '23:59'],
+      ['PRESENCE', 'O Véu', 'Instagram e TikTok abaixo de 30 minutos hoje. Rastreado automaticamente.', 'NORMAL', 25, 15, '23:59'],
+      ['RITUAL', 'O Ritual', 'Cuidados diários com a pele concluídos. Disciplina nas pequenas coisas.', 'EASY', 10, 5, '23:59'],
     ];
 
     for (const d of disciplines) {
