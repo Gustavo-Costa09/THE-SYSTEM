@@ -91,7 +91,7 @@ function PresenceWidget({ theme }: { theme: any }) {
       >
         <CornerBrackets color={theme.accent + '50'} length={8} />
         <Text style={[styles.presenceGrantTxt, { color: theme.accent }]}>
-          Grant social media access — track The Veil
+          Conceda acesso às redes sociais — para rastrear O Véu
         </Text>
       </TouchableOpacity>
     );
@@ -107,11 +107,11 @@ function PresenceBar({ minutes, theme }: { minutes: number; theme: any }) {
   return (
     <View style={styles.presenceWrap}>
       <View style={styles.presenceRow}>
-        <Text style={[styles.presenceLabel, { color: theme.textSecondary }]}>Social media</Text>
+        <Text style={[styles.presenceLabel, { color: theme.textSecondary }]}>Redes sociais</Text>
         <View style={styles.presenceTimeRow}>
           <Text style={[styles.presenceTime, { color: barColor }]}>{Math.round(minutes)}m</Text>
           <Glyph name={overLimit ? 'up' : 'check'} color={barColor} size={12} />
-          <Text style={[styles.presenceTime, { color: barColor }]}>{overLimit ? 'EXCEEDED' : 'OK'}</Text>
+          <Text style={[styles.presenceTime, { color: barColor }]}>{overLimit ? 'EXCEDIDO' : 'OK'}</Text>
         </View>
       </View>
       <View style={[styles.presenceBg, { backgroundColor: '#2A2725' }]}>
@@ -220,7 +220,7 @@ export default function CommandHall() {
   const handlePetition = async () => {
     const granted = await requestMandate();
     if (!granted) {
-      setPetitionInfo('The System grants no mandate yet. Petition again 7 days after your last one.');
+      setPetitionInfo('O Sistema ainda não concede mandato. Suplique novamente 7 dias após o último.');
     }
     // On success the chest appears via the refreshed pendingMandate.
   };
@@ -249,10 +249,10 @@ export default function CommandHall() {
           <View style={styles.dayRow}>
             <View style={[styles.dayDot, { backgroundColor: relapseLocked ? '#8a3b3b' : theme.accent }]} />
             {relapseLocked ? (
-              <Text style={[styles.dayText, { color: '#c97b7b' }]}>Fallen</Text>
+              <Text style={[styles.dayText, { color: '#c97b7b' }]}>Caído</Text>
             ) : (
               <>
-                <Text style={[styles.dayText, { color: theme.accent }]}>Day {dayNumber}</Text>
+                <Text style={[styles.dayText, { color: theme.accent }]}>Dia {dayNumber}</Text>
                 <Text style={[styles.dayOf, { color: theme.textSecondary }]}> / 180</Text>
               </>
             )}
@@ -324,7 +324,7 @@ export default function CommandHall() {
         {silenceStreak && silenceStreak.current_streak > 0 && (
           <View style={styles.streakBox}>
             <PixelText size={32} color={theme.accent}>{String(silenceStreak.current_streak)}</PixelText>
-            <Text style={[styles.streakLabel, { color: theme.textSecondary }]}>Days clean</Text>
+            <Text style={[styles.streakLabel, { color: theme.textSecondary }]}>Dias limpo</Text>
           </View>
         )}
 
@@ -337,7 +337,7 @@ export default function CommandHall() {
             >
               <CornerBrackets color={theme.accent} thickness={1.5} length={8} />
               <Glyph name="chest" color={theme.accent} size={28} />
-              <Text style={[styles.chestTier, { color: theme.accent }]}>{pendingMandate.tier}</Text>
+              <Text style={[styles.chestTier, { color: theme.accent }]}>{({ BRONZE: 'BRONZE', SILVER: 'PRATA', GOLD: 'OURO' } as Record<string, string>)[pendingMandate.tier]}</Text>
             </TouchableOpacity>
           </Animated.View>
         ) : relapseLocked ? null : (
@@ -348,7 +348,7 @@ export default function CommandHall() {
             >
               <CornerBrackets color={theme.accent + '50'} thickness={1.5} length={8} />
               <Glyph name="chest" color={theme.accent + '80'} size={28} />
-              <Text style={[styles.chestTier, { color: theme.accent + 'aa' }]}>PETITION</Text>
+              <Text style={[styles.chestTier, { color: theme.accent + 'aa' }]}>SUPLICAR</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -362,7 +362,7 @@ export default function CommandHall() {
 
       {/* ── QUEST LOG ── */}
       <SectionDivider
-        title="Daily objectives"
+        title="Objetivos diários"
         color={theme.accent}
         style={styles.sectionDivider}
       />
@@ -370,12 +370,12 @@ export default function CommandHall() {
       {relapseLocked ? (
         <View style={[styles.fallenBanner, { borderColor: '#8a3b3b', backgroundColor: '#1a0d0d' }]}>
           <CornerBrackets color="#8a3b3b" length={8} />
-          <Text style={styles.fallenText}>You fell. Trials locked until tomorrow.</Text>
+          <Text style={styles.fallenText}>Você caiu. As provações estão seladas até amanhã.</Text>
         </View>
       ) : (
         <View style={styles.questProgress}>
           <Text style={[styles.questCount, { color: theme.textSecondary }]}>
-            {completedToday}/{activeDisciplines.length} complete
+            {completedToday}/{activeDisciplines.length} concluídas
           </Text>
           <View style={[styles.questProgressBar, { backgroundColor: '#2A2725' }]}>
             <View
@@ -419,10 +419,10 @@ export default function CommandHall() {
               <CornerBrackets color="#ff4444" thickness={1.5} length={10} />
               <View style={styles.shieldTitleRow}>
                 <Glyph name="shield" color="#ff4444" size={18} />
-                <Text style={styles.shieldText}>Shield Protocol</Text>
+                <Text style={styles.shieldText}>Protocolo do Escudo</Text>
                 <Glyph name="shield" color="#ff4444" size={18} />
               </View>
-              <Text style={styles.shieldSub}>Engage digital fortress</Text>
+              <Text style={styles.shieldSub}>Erga a fortaleza digital</Text>
             </View>
           </TouchableOpacity>
         </View>
@@ -431,10 +431,10 @@ export default function CommandHall() {
       <ConfirmModal
         visible={silenceConfirm}
         destructive
-        title="SILENCE PROTOCOL BROKEN"
-        message="Your progress resets to zero — XP, level, rank, history, mandates, and loot all erased, the journey restarts at Day 1. Your name and star remain, and the relapse is etched into your record. There is no undo."
-        cancelText="CANCEL"
-        confirmText="I HAVE FALLEN"
+        title="PROTOCOLO DO SILÊNCIO QUEBRADO"
+        message="Seu progresso retorna a zero — XP, nível, posto, histórico, mandatos e espólios, tudo apagado; a jornada recomeça no Dia 1. Seu nome e sua estrela permanecem, e a recaída fica gravada em seu registro. Não há como desfazer."
+        cancelText="CANCELAR"
+        confirmText="EU CAÍ"
         onCancel={() => setSilenceConfirm(false)}
         onConfirm={() => {
           setSilenceConfirm(false);
@@ -445,7 +445,7 @@ export default function CommandHall() {
       <ConfirmModal
         visible={petitionInfo !== null}
         singleButton
-        title="THE SYSTEM"
+        title="O SISTEMA"
         message={petitionInfo ?? ''}
         confirmText="OK"
         onCancel={() => setPetitionInfo(null)}
