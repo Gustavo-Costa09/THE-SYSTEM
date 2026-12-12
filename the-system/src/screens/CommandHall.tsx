@@ -324,7 +324,7 @@ export default function CommandHall() {
         {silenceStreak && silenceStreak.current_streak > 0 && (
           <View style={styles.streakBox}>
             <PixelText size={32} color={theme.accent}>{String(silenceStreak.current_streak)}</PixelText>
-            <Text style={[styles.streakLabel, { color: theme.textSecondary }]}>Dias limpo</Text>
+            <Text style={[styles.streakLabel, { color: theme.textSecondary }]}>Dias limpos</Text>
           </View>
         )}
 
