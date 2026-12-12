@@ -25,13 +25,13 @@ const TIER_BG: Record<string, string> = {
 };
 
 const LOOT_TYPE_LABELS: Record<string, string> = {
-  scroll: 'System scroll',
-  title: 'Title unlocked',
-  accessory: 'Accessory',
-  cosmetic_variant: 'Cosmetic variant',
-  background: 'Background unlocked',
-  equipment_tier: 'Equipment upgrade',
-  aura_variant: 'Aura variant',
+  scroll: 'Pergaminho do Sistema',
+  title: 'Título desbloqueado',
+  accessory: 'Acessório',
+  cosmetic_variant: 'Variante estética',
+  background: 'Cenário desbloqueado',
+  equipment_tier: 'Melhoria de equipamento',
+  aura_variant: 'Variante de aura',
 };
 
 function ChestSvg({ color, opened }: { color: string; opened: boolean }) {
@@ -156,9 +156,9 @@ export default function MandateReveal() {
         <View style={styles.titleRow}>
           <View style={[styles.titleLine, { backgroundColor: tierColor + '50' }]} />
           <Text style={[styles.tier, { color: tierColor }]}>
-            {pendingMandate?.tier ?? 'BRONZE'}
+            {({ BRONZE: 'BRONZE', SILVER: 'PRATA', GOLD: 'OURO' } as Record<string, string>)[pendingMandate?.tier ?? 'BRONZE']}
           </Text>
-          <Text style={[styles.mandateWord, { color: tierColor + 'aa' }]}>Mandate</Text>
+          <Text style={[styles.mandateWord, { color: tierColor + 'aa' }]}>Mandato</Text>
           <View style={[styles.titleLine, { backgroundColor: tierColor + '50' }]} />
         </View>
 
@@ -177,7 +177,7 @@ export default function MandateReveal() {
             <TouchableOpacity style={styles.tapArea} onPress={handleTapChest}>
               <View style={[styles.tapBtn, { borderColor: tierColor + '70', backgroundColor: tierColor + '15' }]}>
                 <CornerBrackets color={tierColor + '70'} />
-                <Text style={[styles.tapText, { color: tierColor }]}>▶ Open mandate</Text>
+                <Text style={[styles.tapText, { color: tierColor }]}>▶ Abrir mandato</Text>
               </View>
             </TouchableOpacity>
           </>
@@ -200,14 +200,14 @@ export default function MandateReveal() {
               onPress={() => navigation.goBack()}
             >
               <CornerBrackets color={tierColor} />
-              <Text style={[styles.dismissTxt, { color: tierColor }]}>Mandate received</Text>
+              <Text style={[styles.dismissTxt, { color: tierColor }]}>Mandato recebido</Text>
             </TouchableOpacity>
           </Animated.View>
         )}
 
         {!opened && (
           <TouchableOpacity style={styles.closeBtn} onPress={() => navigation.goBack()}>
-            <Text style={[styles.closeTxt, { color: theme.textSecondary }]}>Close</Text>
+            <Text style={[styles.closeTxt, { color: theme.textSecondary }]}>Fechar</Text>
           </TouchableOpacity>
         )}
       </View>

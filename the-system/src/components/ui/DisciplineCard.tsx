@@ -27,10 +27,14 @@ const DIFFICULTY_COLORS: Record<string, string> = {
 };
 
 const DIFFICULTY_ABBR: Record<string, string> = {
-  EASY: 'E',
+  EASY: 'F',
   NORMAL: 'N',
-  HARD: 'H',
+  HARD: 'D',
   LEGENDARY: 'L',
+};
+
+const DIFFICULTY_LABEL: Record<string, string> = {
+  EASY: 'FÁCIL', NORMAL: 'NORMAL', HARD: 'DIFÍCIL', LEGENDARY: 'LENDÁRIA',
 };
 
 function DiffIcon({ color }: { color: string }) {
@@ -111,7 +115,7 @@ export default function DisciplineCard({ discipline, log, theme, onComplete, onF
               <Text style={styles.xpLoss}>−{discipline.xp_loss}</Text>
             )}
             <View style={[styles.diffPill, { borderColor: diffColor + '70', backgroundColor: diffColor + '15' }]}>
-              <Text style={[styles.diffText, { color: diffColor }]}>{discipline.difficulty}</Text>
+              <Text style={[styles.diffText, { color: diffColor }]}>{DIFFICULTY_LABEL[discipline.difficulty] ?? discipline.difficulty}</Text>
             </View>
             {discipline.deadline_time ? (
               <Text style={[styles.deadline, { color: theme.textSecondary }]}>

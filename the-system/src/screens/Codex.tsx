@@ -27,6 +27,13 @@ const XP_DEFAULTS: Record<Difficulty, [number, number]> = {
   EASY: [10, 5], NORMAL: [25, 15], HARD: [50, 30], LEGENDARY: [100, 0],
 };
 
+const DIFICULDADE_ROTULO: Record<string, string> = {
+  EASY: 'FÁCIL', NORMAL: 'NORMAL', HARD: 'DIFÍCIL', LEGENDARY: 'LENDÁRIA',
+};
+const DIFICULDADE_CURTA: Record<string, string> = {
+  EASY: 'FÁC', NORMAL: 'NORM', HARD: 'DIF', LEGENDARY: 'LEND',
+};
+
 interface AddForm {
   name: string;
   description: string;
@@ -48,9 +55,9 @@ export default function Codex() {
   const handleToggleActive = async (d: Discipline) => {
     if (d.code === 'SILENCE' && d.is_active) {
       setConfirm({
-        title: 'DISABLE SILENCE?',
-        message: 'Disabling SILENCE Protocol removes streak tracking.',
-        confirmText: 'DISABLE',
+        title: 'DESATIVAR O SILÊNCIO?',
+        message: 'Desativar o Protocolo do Silêncio remove o registro da sua sequência.',
+        confirmText: 'DESATIVAR',
         onConfirm: async () => { await setDisciplineActive(d.id, !d.is_active); await refresh(); },
       });
     } else {
@@ -61,20 +68,20 @@ export default function Codex() {
 
   const handleDelete = (d: Discipline) => {
     if (!d.is_custom) {
-      Alert.alert('CANNOT DELETE', 'Core disciplines cannot be deleted. You can disable them.');
+      Alert.alert('NÃO É POSSÍVEL EXCLUIR', 'As disciplinas essenciais não podem ser excluídas. Você pode desativá-las.');
       return;
     }
     setConfirm({
-      title: 'DELETE DISCIPLINE',
-      message: `Delete "${d.name}"? All logs will also be deleted.`,
-      confirmText: 'DELETE',
+      title: 'EXCLUIR DISCIPLINA',
+      message: `Excluir "${d.name}"? Todos os registros também serão excluídos.`,
+      confirmText: 'EXCLUIR',
       onConfirm: async () => { await deleteDiscipline(d.id); await refresh(); },
     });
   };
 
   const handleAddSubmit = async () => {
     if (!form.name.trim()) {
-      Alert.alert('NAME REQUIRED', 'Enter a name for this discipline.');
+      Alert.alert('NOME OBRIGATÓRIO', 'Informe um nome para esta disciplina.');
       return;
     }
     const [xpGain, xpLoss] = XP_DEFAULTS[form.difficulty];
@@ -96,10 +103,10 @@ export default function Codex() {
       <SystemBackground color={theme.accent} background={theme.background} />
       <AmbientEmbers color={theme.auraColor ?? theme.accent} />
       <View style={[styles.header, { paddingTop: insets.top + 14 }]}>
-        <Text style={[styles.title, { color: theme.text }]}>The Codex</Text>
+        <Text style={[styles.title, { color: theme.text }]}>O Códice</Text>
         <TouchableOpacity style={[styles.addBtn, { borderColor: theme.accent }]} onPress={() => setShowAdd(true)}>
           <CornerBrackets color={theme.accent} />
-          <Text style={[styles.addBtnText, { color: theme.accent }]}>+ Add</Text>
+          <Text style={[styles.addBtnText, { color: theme.accent }]}>+ Adicionar</Text>
         </TouchableOpacity>
       </View>
 
@@ -116,13 +123,13 @@ export default function Codex() {
                 <Text style={[styles.rowName, { color: theme.text }]}>{d.name}</Text>
                 <View style={styles.rowMeta}>
                   <View style={[styles.diffBadge, { backgroundColor: diffColor + '30', borderColor: diffColor }]}>
-                    <Text style={[styles.diffText, { color: diffColor }]}>{d.difficulty}</Text>
+                    <Text style={[styles.diffText, { color: diffColor }]}>{DIFICULDADE_ROTULO[d.difficulty] ?? d.difficulty}</Text>
                   </View>
                   <Text style={[styles.xpText, { color: '#4caf50' }]}>+{d.xp_gain}</Text>
                   <Text style={[styles.xpText, { color: '#f44336' }]}>-{d.xp_loss}</Text>
                 </View>
                 {d.deadline_time && (
-                  <Text style={[styles.deadlineText, { color: theme.textSecondary }]}>Deadline: {d.deadline_time}</Text>
+                  <Text style={[styles.deadlineText, { color: theme.textSecondary }]}>Prazo: {d.deadline_time}</Text>
                 )}
               </View>
               <View style={styles.actions}>
@@ -142,7 +149,7 @@ export default function Codex() {
                   >
                     <CornerBrackets color="#f44336" length={8} />
                     <Glyph name="close" color="#f44336" size={11} />
-                    <Text style={styles.deleteText}>DEL</Text>
+                    <Text style={styles.deleteText}>EXC</Text>
                   </TouchableOpacity>
                 )}
               </View>
@@ -155,35 +162,35 @@ export default function Codex() {
       <Modal visible={showAdd} transparent animationType="slide" onRequestClose={() => setShowAdd(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalBox, { backgroundColor: theme.background, borderColor: theme.accent }]}>
-            <Text style={[styles.modalTitle, { color: theme.text }]}>Add discipline</Text>
+            <Text style={[styles.modalTitle, { color: theme.text }]}>Adicionar disciplina</Text>
 
-            <Text style={[styles.formLabel, { color: theme.textSecondary }]}>Name</Text>
+            <Text style={[styles.formLabel, { color: theme.textSecondary }]}>Nome</Text>
             <View style={styles.inputWrap}>
               <TextInput
                 style={[styles.input, { color: theme.text, borderColor: theme.accent }]}
                 value={form.name}
                 onChangeText={(v) => setForm({ ...form, name: v })}
-                placeholder="Discipline name"
+                placeholder="Nome da disciplina"
                 placeholderTextColor={theme.textSecondary}
                 maxLength={40}
               />
               <CornerBrackets color={theme.accent} length={8} />
             </View>
 
-            <Text style={[styles.formLabel, { color: theme.textSecondary }]}>Description</Text>
+            <Text style={[styles.formLabel, { color: theme.textSecondary }]}>Descrição</Text>
             <View style={styles.inputWrap}>
               <TextInput
                 style={[styles.input, { color: theme.text, borderColor: theme.accent }]}
                 value={form.description}
                 onChangeText={(v) => setForm({ ...form, description: v })}
-                placeholder="Brief description"
+                placeholder="Breve descrição"
                 placeholderTextColor={theme.textSecondary}
                 maxLength={100}
               />
               <CornerBrackets color={theme.accent} length={8} />
             </View>
 
-            <Text style={[styles.formLabel, { color: theme.textSecondary }]}>Difficulty</Text>
+            <Text style={[styles.formLabel, { color: theme.textSecondary }]}>Dificuldade</Text>
             <View style={styles.diffRow}>
               {DIFFICULTY_OPTIONS.map((opt) => (
                 <TouchableOpacity
@@ -193,13 +200,13 @@ export default function Codex() {
                 >
                   <CornerBrackets color={form.difficulty === opt ? DIFFICULTY_COLORS[opt] : '#444444'} length={8} />
                   <Text style={[styles.diffOptionText, { color: form.difficulty === opt ? DIFFICULTY_COLORS[opt] : '#666666' }]}>
-                    {opt.slice(0, 4)}
+                    {DIFICULDADE_CURTA[opt]}
                   </Text>
                 </TouchableOpacity>
               ))}
             </View>
 
-            <Text style={[styles.formLabel, { color: theme.textSecondary }]}>DEADLINE (HH:MM)</Text>
+            <Text style={[styles.formLabel, { color: theme.textSecondary }]}>PRAZO (HH:MM)</Text>
             <View style={styles.inputWrap}>
               <TextInput
                 style={[styles.input, { color: theme.text, borderColor: theme.accent }]}
@@ -215,10 +222,10 @@ export default function Codex() {
             <View style={styles.modalActions}>
               <TouchableOpacity style={[styles.cancelBtn, { borderColor: '#666666' }]} onPress={() => { setShowAdd(false); setForm(BLANK_FORM); }}>
                 <CornerBrackets color="#666666" />
-                <Text style={[styles.cancelText, { color: '#666666' }]}>Cancel</Text>
+                <Text style={[styles.cancelText, { color: '#666666' }]}>Cancelar</Text>
               </TouchableOpacity>
               <TouchableOpacity style={[styles.submitBtn, { backgroundColor: theme.accent }]} onPress={handleAddSubmit}>
-                <Text style={styles.submitText}>Create</Text>
+                <Text style={styles.submitText}>Criar</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -230,8 +237,8 @@ export default function Codex() {
         destructive
         title={confirm?.title ?? ''}
         message={confirm?.message ?? ''}
-        confirmText={confirm?.confirmText ?? 'CONFIRM'}
-        cancelText="CANCEL"
+        confirmText={confirm?.confirmText ?? 'CONFIRMAR'}
+        cancelText="CANCELAR"
         onCancel={() => setConfirm(null)}
         onConfirm={() => {
           confirm?.onConfirm();

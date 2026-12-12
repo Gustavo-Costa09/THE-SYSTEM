@@ -68,7 +68,7 @@ export default function Settings() {
     try {
       await UsageStatsModule.openUsageAccessSettings();
     } catch {
-      setInfo({ title: 'UNAVAILABLE', message: 'Social media tracking needs the native build.' });
+      setInfo({ title: 'INDISPONÍVEL', message: 'O rastreio das redes sociais exige a versão nativa do app.' });
     }
   };
 
@@ -107,13 +107,13 @@ export default function Settings() {
       if (canShare) {
         await Sharing.shareAsync(filePath, {
           mimeType: 'application/json',
-          dialogTitle: 'Export THE SYSTEM Data',
+          dialogTitle: 'Exportar dados de O SISTEMA',
         });
       } else {
-        Alert.alert('EXPORTED', `Saved to: ${filePath}`);
+        Alert.alert('EXPORTADO', `Salvo em: ${filePath}`);
       }
     } catch (err) {
-      Alert.alert('EXPORT ERROR', String(err));
+      Alert.alert('ERRO AO EXPORTAR', String(err));
     }
   };
 
@@ -133,20 +133,20 @@ export default function Settings() {
       try {
         data = JSON.parse(content);
       } catch {
-        setInfo({ title: 'IMPORT ERROR', message: 'File is not valid JSON.' });
+        setInfo({ title: 'ERRO AO IMPORTAR', message: 'O arquivo não é um JSON válido.' });
         return;
       }
 
       const check = validateImport(data);
       if (!check.ok) {
-        setInfo({ title: 'IMPORT ERROR', message: check.error ?? 'Invalid export file.' });
+        setInfo({ title: 'ERRO AO IMPORTAR', message: check.error ?? 'Arquivo de exportação inválido.' });
         return;
       }
 
       // Stage it; the confirm modal guards the destructive overwrite.
       setPendingImport(data as ExportBundle);
     } catch (err) {
-      setInfo({ title: 'IMPORT ERROR', message: String(err) });
+      setInfo({ title: 'ERRO AO IMPORTAR', message: String(err) });
     }
   };
 
@@ -156,15 +156,15 @@ export default function Settings() {
     if (!bundle) return;
     try {
       await importJourney(bundle);
-      setInfo({ title: 'IMPORTED', message: 'Progress restored from backup.' });
+      setInfo({ title: 'IMPORTADO', message: 'Progresso restaurado a partir do backup.' });
     } catch (err) {
-      setInfo({ title: 'IMPORT ERROR', message: String(err) });
+      setInfo({ title: 'ERRO AO IMPORTAR', message: String(err) });
     }
   };
 
   const handleResetJourney = async () => {
-    if (resetConfirm.trim() !== 'I ACCEPT THE RESET') {
-      setInfo({ title: 'TYPE THE PHRASE', message: 'Type exactly: I ACCEPT THE RESET' });
+    if (resetConfirm.trim() !== 'EU ACEITO O RESET') {
+      setInfo({ title: 'DIGITE A FRASE', message: 'Digite exatamente: EU ACEITO O RESET' });
       return;
     }
     setResetModal(true);
@@ -176,7 +176,7 @@ export default function Settings() {
       setResetConfirm('');
       await resetJourney();
     } catch (err) {
-      setInfo({ title: 'RESET ERROR', message: String(err) });
+      setInfo({ title: 'ERRO AO REINICIAR', message: String(err) });
     }
   };
 
@@ -189,15 +189,15 @@ export default function Settings() {
       <SystemBackground color={theme.accent} background={theme.background} />
       <AmbientEmbers color={theme.auraColor ?? theme.accent} />
       <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
-        <Text style={[styles.title, { color: theme.text }]}>Settings</Text>
+        <Text style={[styles.title, { color: theme.text }]}>Configurações</Text>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.closeBtn}>
           <Glyph name="close" color={theme.textSecondary} size={20} />
         </TouchableOpacity>
       </View>
 
       <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
-        <Text style={[styles.sectionHeader, { color: theme.accent }]}>Notifications</Text>
-        <Text style={[styles.label, { color: theme.textSecondary }]}>Interval (hours)</Text>
+        <Text style={[styles.sectionHeader, { color: theme.accent }]}>Notificações</Text>
+        <Text style={[styles.label, { color: theme.textSecondary }]}>Intervalo (horas)</Text>
         <View style={styles.intervalRow}>
           {INTERVALS.map((v) => (
             <TouchableOpacity
@@ -220,7 +220,7 @@ export default function Settings() {
         </View>
 
         <Text style={[styles.label, { color: theme.textSecondary }]}>
-          Quiet hours (no reminders) — HH:MM
+          Horário de silêncio (sem lembretes) — HH:MM
         </Text>
         <View style={styles.quietRow}>
           <View style={styles.quietField}>
@@ -236,7 +236,7 @@ export default function Settings() {
             />
             <CornerBrackets color={theme.accent} length={8} />
           </View>
-          <Text style={[styles.label, { color: theme.textSecondary, marginBottom: 0 }]}>to</Text>
+          <Text style={[styles.label, { color: theme.textSecondary, marginBottom: 0 }]}>até</Text>
           <View style={styles.quietField}>
             <TextInput
               style={[styles.input, { color: theme.text, borderColor: theme.accent }]}
@@ -252,10 +252,10 @@ export default function Settings() {
           </View>
         </View>
 
-        <Text style={[styles.sectionHeader, { color: theme.accent }]}>Permissions</Text>
+        <Text style={[styles.sectionHeader, { color: theme.accent }]}>Permissões</Text>
         <Text style={[styles.label, { color: theme.textSecondary }]}>
-          Social media access — lets The Veil auto-track Instagram & TikTok time.
-          {usageGranted === null ? '' : usageGranted ? '  ✓ Granted' : '  ✗ Not granted'}
+          Acesso às redes sociais — permite que O Véu rastreie sozinho o tempo no Instagram e no TikTok.
+          {usageGranted === null ? '' : usageGranted ? '  ✓ Concedido' : '  ✗ Não concedido'}
         </Text>
         <TouchableOpacity
           style={[styles.exportButton, { borderColor: theme.accent }]}
@@ -263,28 +263,28 @@ export default function Settings() {
         >
           <CornerBrackets color={theme.accent} />
           <Text style={[styles.exportText, { color: theme.accent }]}>
-            {usageGranted ? 'Manage social media access' : 'Grant social media access'}
+            {usageGranted ? 'Gerenciar acesso às redes sociais' : 'Conceder acesso às redes sociais'}
           </Text>
         </TouchableOpacity>
 
-        <Text style={[styles.sectionHeader, { color: theme.accent }]}>About</Text>
-        <Text style={[styles.infoText, { color: theme.text }]}>Player: {hero?.name ?? 'Unknown'}</Text>
-        <Text style={[styles.infoText, { color: theme.text }]}>Journey start: {hero?.journey_start_date ?? '—'}</Text>
-        <Text style={[styles.infoText, { color: theme.text }]}>Day {journeyDays} of 180</Text>
+        <Text style={[styles.sectionHeader, { color: theme.accent }]}>Sobre</Text>
+        <Text style={[styles.infoText, { color: theme.text }]}>Jogador: {hero?.name ?? 'Desconhecido'}</Text>
+        <Text style={[styles.infoText, { color: theme.text }]}>Início da jornada: {hero?.journey_start_date ?? '—'}</Text>
+        <Text style={[styles.infoText, { color: theme.text }]}>Dia {journeyDays} de 180</Text>
 
         {/* Data */}
-        <Text style={[styles.sectionHeader, { color: theme.accent }]}>Data</Text>
+        <Text style={[styles.sectionHeader, { color: theme.accent }]}>Dados</Text>
         <TouchableOpacity
           style={[styles.exportButton, { borderColor: theme.accent }]}
           onPress={handleExport}
         >
           <CornerBrackets color={theme.accent} />
           <Text style={[styles.exportText, { color: theme.accent }]}>
-            Export data (JSON)
+            Exportar dados (JSON)
           </Text>
         </TouchableOpacity>
         <Text style={[styles.label, { color: theme.textSecondary }]}>
-          Exports all progress to a JSON file for manual backup.
+          Exporta todo o progresso para um arquivo JSON, como backup manual.
         </Text>
 
         <TouchableOpacity
@@ -293,11 +293,11 @@ export default function Settings() {
         >
           <CornerBrackets color={theme.accent} />
           <Text style={[styles.exportText, { color: theme.accent }]}>
-            Import data (JSON)
+            Importar dados (JSON)
           </Text>
         </TouchableOpacity>
         <Text style={[styles.label, { color: theme.textSecondary }]}>
-          Restores progress from an export file. Overwrites ALL current data.
+          Restaura o progresso a partir de um arquivo exportado. Sobrescreve TODOS os dados atuais.
         </Text>
 
         <TouchableOpacity
@@ -305,37 +305,37 @@ export default function Settings() {
           onPress={async () => {
             const banner = hero ? `notif_${hero.hero_class.toLowerCase()}_${hero.rank.toLowerCase()}` : undefined;
             const ok = await RichNotification.presentNow(
-              'THE SYSTEM',
-              'The System tests your resolve. Answer the call.',
+              'O SISTEMA',
+              'O Sistema põe a sua determinação à prova. Atenda ao chamado.',
               banner
             );
-            if (!ok) Alert.alert('NOTIFICATION', 'Rich notifications need the latest native build. Rebuild the app.');
+            if (!ok) Alert.alert('NOTIFICAÇÃO', 'As notificações ricas exigem a versão nativa mais recente. Recompile o app.');
           }}
         >
           <CornerBrackets color={theme.accent} />
-          <Text style={[styles.exportText, { color: theme.accent }]}>Test notification</Text>
+          <Text style={[styles.exportText, { color: theme.accent }]}>Testar notificação</Text>
         </TouchableOpacity>
 
-        <Text style={[styles.sectionHeader, { color: '#ff4444' }]}>Danger zone</Text>
+        <Text style={[styles.sectionHeader, { color: '#ff4444' }]}>Zona de perigo</Text>
         <Text style={[styles.label, { color: theme.textSecondary }]}>
-          Type "I ACCEPT THE RESET" to enable reset:
+          Digite "EU ACEITO O RESET" para habilitar o reinício:
         </Text>
         <View style={styles.inputWrap}>
           <TextInput
             style={[styles.input, { color: theme.text, borderColor: '#ff4444' }]}
             value={resetConfirm}
             onChangeText={setResetConfirm}
-            placeholder="Type here..."
+            placeholder="Digite aqui..."
             placeholderTextColor={theme.textSecondary}
             autoCapitalize="characters"
           />
           <CornerBrackets color="#ff4444" />
         </View>
         <TouchableOpacity
-          style={[styles.resetButton, { backgroundColor: resetConfirm === 'I ACCEPT THE RESET' ? '#ff4444' : '#333' }]}
+          style={[styles.resetButton, { backgroundColor: resetConfirm === 'EU ACEITO O RESET' ? '#ff4444' : '#333' }]}
           onPress={handleResetJourney}
         >
-          <Text style={styles.resetText}>Reset journey</Text>
+          <Text style={styles.resetText}>Reiniciar jornada</Text>
         </TouchableOpacity>
 
         <View style={styles.bottomPadding} />
@@ -344,10 +344,10 @@ export default function Settings() {
       <ConfirmModal
         visible={resetModal}
         destructive
-        title="FINAL WARNING"
-        message="This will wipe ALL data. There is no undo."
-        cancelText="CANCEL"
-        confirmText="RESET"
+        title="ÚLTIMO AVISO"
+        message="Isto apagará TODOS os dados. Não há como desfazer."
+        cancelText="CANCELAR"
+        confirmText="REINICIAR"
         onCancel={() => setResetModal(false)}
         onConfirm={performReset}
       />
@@ -355,10 +355,10 @@ export default function Settings() {
       <ConfirmModal
         visible={pendingImport !== null}
         destructive
-        title="OVERWRITE ALL DATA?"
-        message="Importing replaces your hero, logs, streaks, and everything else with the backup file. There is no undo."
-        cancelText="CANCEL"
-        confirmText="IMPORT"
+        title="SOBRESCREVER TODOS OS DADOS?"
+        message="A importação substitui o seu herói, registros, sequências e tudo mais pelo conteúdo do backup. Não há como desfazer."
+        cancelText="CANCELAR"
+        confirmText="IMPORTAR"
         onCancel={() => setPendingImport(null)}
         onConfirm={performImport}
       />

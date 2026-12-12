@@ -6,13 +6,13 @@ import type { Rank, HeroClass } from '../types';
 // Short flavor lines appended after the undone-trials count. Sentence case;
 // {streak}/{day} are filled from the live context.
 const FLAVORS: string[] = [
-  'The System is watching.',
-  'Day {day}. Claim it.',
-  'Streak {streak} — hold the line.',
-  'The forge does not wait.',
-  'Discipline now, or regret later.',
-  'No one is coming. Good — that power is yours.',
-  'Rank up the habits and the title follows.',
+  'O Sistema observa.',
+  'Dia {day}. Reivindique-o.',
+  'Sequência {streak} — mantenha a linha.',
+  'A forja não espera.',
+  'Disciplina agora, ou arrependimento depois.',
+  'Ninguém virá. Ótimo — esse poder é seu.',
+  'Eleve o posto dos seus hábitos e o título virá a seguir.',
 ];
 
 interface NotificationContext {
@@ -48,15 +48,15 @@ function fillTemplate(message: string, ctx: NotificationContext): string {
 
 /** "{undone} of {total} trials still undone. {flavor}" */
 function progressMessage(undone: number, total: number, ctx: NotificationContext): string {
-  const noun = undone === 1 ? 'trial' : 'trials';
+  const noun = undone === 1 ? 'provação' : 'provações';
   const flavor = fillTemplate(pickRandom(FLAVORS), ctx);
-  return `${undone} of ${total} ${noun} still undone. ${flavor}`;
+  return `${undone} de ${total} ${noun} ainda ${undone === 1 ? 'pendente' : 'pendentes'}. ${flavor}`;
 }
 
 /** Message for slots on a future day — no logs yet, so every trial is open. */
 function futureDayMessage(total: number, ctx: NotificationContext): string {
   const flavor = fillTemplate(pickRandom(FLAVORS), ctx);
-  return `${total} trials await — a new day under the System. ${flavor}`;
+  return `${total} provações aguardam — um novo dia sob o Sistema. ${flavor}`;
 }
 
 export async function scheduleNotifications(
@@ -105,11 +105,11 @@ export async function scheduleNotifications(
 
     if (RichNotification.available) {
       // Native: large round avatar + action buttons.
-      await RichNotification.schedule(id++, 'THE SYSTEM', message, slot.getTime(), banner);
+      await RichNotification.schedule(id++, 'O SISTEMA', message, slot.getTime(), banner);
     } else {
       await Notifications.scheduleNotificationAsync({
         content: {
-          title: 'THE SYSTEM',
+          title: 'O SISTEMA',
           body: message,
           color: '#D97757',
           categoryIdentifier: CATEGORY_ID,

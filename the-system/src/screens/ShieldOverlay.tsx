@@ -96,12 +96,12 @@ export default function ShieldOverlay() {
     <View style={styles.overlay}>
       <View style={[styles.container, { backgroundColor: theme.background, borderColor: DANGER }]}>
         <CornerBrackets color={DANGER} />
-        <Text style={[styles.title, { color: DANGER }]}>Shield Protocol</Text>
+        <Text style={[styles.title, { color: DANGER }]}>Protocolo do Escudo</Text>
 
         {phase === 'select' && (
           <>
             <Text style={[styles.body, { color: theme.text }]}>
-              Enter the digital fortress. Leave the app before the timer ends and the fortress is breached.
+              Adentre a fortaleza digital. Saia do app antes de o tempo acabar e a fortaleza será violada.
             </Text>
             <View style={styles.durationRow}>
               {DURATIONS.map((d) => (
@@ -124,10 +124,10 @@ export default function ShieldOverlay() {
               ))}
             </View>
             <TouchableOpacity style={[styles.lockBtn, { backgroundColor: DANGER }]} onPress={start}>
-              <Text style={styles.lockBtnText}>Engage fortress</Text>
+              <Text style={styles.lockBtnText}>Erguer a fortaleza</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.cancelBtn} onPress={close}>
-              <Text style={[styles.cancelText, { color: theme.textSecondary }]}>Cancel</Text>
+              <Text style={[styles.cancelText, { color: theme.textSecondary }]}>Cancelar</Text>
             </TouchableOpacity>
           </>
         )}
@@ -137,36 +137,36 @@ export default function ShieldOverlay() {
             <Animated.Text style={[styles.countdown, { color: theme.accent, transform: [{ scale: pulse }] }]}>
               {mm}:{ss}
             </Animated.Text>
-            <Text style={[styles.body, { color: theme.text }]}>The fortress holds. Do not leave.</Text>
+            <Text style={[styles.body, { color: theme.text }]}>A fortaleza resiste. Não saia.</Text>
             <Text style={[styles.warning, { color: theme.textSecondary }]}>
-              Leaving THE SYSTEM now breaches the fortress.
+              Sair de O SISTEMA agora viola a fortaleza.
             </Text>
           </>
         )}
 
         {phase === 'held' && (
           <>
-            <Text style={[styles.resultBig, { color: theme.accent }]}>Fortress held</Text>
+            <Text style={[styles.resultBig, { color: theme.accent }]}>Fortaleza mantida</Text>
             <Text style={[styles.body, { color: theme.text }]}>
-              {minutes} minutes of pure focus. The System registers your discipline.
+              {minutes} minutos de foco absoluto. O Sistema registra a sua disciplina.
             </Text>
             <TouchableOpacity style={[styles.lockBtn, { backgroundColor: theme.accent }]} onPress={close}>
-              <Text style={[styles.lockBtnText, { color: '#001018' }]}>Return</Text>
+              <Text style={[styles.lockBtnText, { color: '#001018' }]}>Voltar</Text>
             </TouchableOpacity>
           </>
         )}
 
         {phase === 'breached' && (
           <>
-            <Text style={[styles.resultBig, { color: DANGER }]}>Fortress breached</Text>
+            <Text style={[styles.resultBig, { color: DANGER }]}>Fortaleza violada</Text>
             <Text style={[styles.body, { color: theme.text }]}>
-              You left before the timer ended. Weakness wins this round. Engage again.
+              Você saiu antes de o tempo acabar. A fraqueza vence esta rodada. Tente novamente.
             </Text>
             <TouchableOpacity style={[styles.lockBtn, { backgroundColor: DANGER }]} onPress={() => setPhase('select')}>
-              <Text style={styles.lockBtnText}>Try again</Text>
+              <Text style={styles.lockBtnText}>Tentar novamente</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.cancelBtn} onPress={close}>
-              <Text style={[styles.cancelText, { color: theme.textSecondary }]}>Retreat</Text>
+              <Text style={[styles.cancelText, { color: theme.textSecondary }]}>Recuar</Text>
             </TouchableOpacity>
           </>
         )}

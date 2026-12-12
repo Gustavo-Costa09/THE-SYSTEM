@@ -17,38 +17,38 @@ import { FONTS } from '../theme/typography';
 const TOTAL_NODES = 24;
 
 const ZONE_LABELS = [
-  'The Abyss', 'Ruined Kingdom', 'Iron Citadel',
-  'Celestial Gate', 'Void Expanse', 'The Throne',
+  'O Abismo', 'Reino em Ruínas', 'Cidadela de Ferro',
+  'Portão Celestial', 'Vastidão do Vazio', 'O Trono',
 ];
 
 // Warm charcoal zone tints — deep at the start, warming toward the throne.
 const ZONE_TINTS = ['#201F1D', '#23211E', '#262320', '#2A2622', '#2E2823', '#332B24'];
 
 const LORE: string[] = [
-  'Week 1: The descent begins. You carry nothing but will.',
-  'Week 2: The abyss walls press close. You press back.',
-  'Week 3: Light fades. You become the light.',
-  'Week 4: The surface. You have earned the sun.',
-  'Week 5: Ruins stretch before you. Others fell here.',
-  'Week 6: You walk where kingdoms died.',
-  'Week 7: Bronze ashes. Your path is different.',
-  'Week 8: The forge still burns. You step in.',
-  'Week 9: Iron sky. Iron will. One remains.',
-  'Week 10: Storm reveals character. Storm passes.',
-  'Week 11: The citadel walls. You built them.',
-  'Week 12: The peak. Everything looks small from here.',
-  'Week 13: The clouds part. You were above this.',
-  'Week 14: Gates of the celestial plane open.',
-  'Week 15: You were expected.',
-  'Week 16: The throne room has been waiting.',
-  'Week 17: Stars. The System reveals its scope.',
-  'Week 18: Constellations form in your name.',
-  'Week 19: The void between stars. You cross it.',
-  'Week 20: Light bends around you now.',
-  'Week 21: The final path. Each step is legend.',
-  'Week 22: The System marks your approach.',
-  'Week 23: One wall remains. The last.',
-  'Week 24: The divine throne. You have arrived.',
+  'Semana 1: A descida começa. Você nada carrega além da vontade.',
+  'Semana 2: As paredes do abismo se fecham. Você as empurra de volta.',
+  'Semana 3: A luz se apaga. Você se torna a luz.',
+  'Semana 4: A superfície. Você mereceu o sol.',
+  'Semana 5: Ruínas se estendem diante de você. Outros tombaram aqui.',
+  'Semana 6: Você caminha onde reinos morreram.',
+  'Semana 7: Cinzas de bronze. O seu caminho é outro.',
+  'Semana 8: A forja ainda arde. Você entra nela.',
+  'Semana 9: Céu de ferro. Vontade de ferro. Resta apenas um.',
+  'Semana 10: A tempestade revela o caráter. A tempestade passa.',
+  'Semana 11: As muralhas da cidadela. Foi você quem as ergueu.',
+  'Semana 12: O cume. Tudo parece pequeno daqui.',
+  'Semana 13: As nuvens se abrem. Você já estava acima disto.',
+  'Semana 14: Os portões do plano celestial se abrem.',
+  'Semana 15: Você era esperado.',
+  'Semana 16: O salão do trono aguardava por você.',
+  'Semana 17: Estrelas. O Sistema revela a sua extensão.',
+  'Semana 18: Constelações se formam em seu nome.',
+  'Semana 19: O vazio entre as estrelas. Você o atravessa.',
+  'Semana 20: A luz se curva ao seu redor agora.',
+  'Semana 21: O caminho final. Cada passo é lenda.',
+  'Semana 22: O Sistema marca a sua aproximação.',
+  'Semana 23: Resta uma muralha. A última.',
+  'Semana 24: O trono divino. Você chegou.',
 ];
 
 const { width } = Dimensions.get('window');
@@ -134,7 +134,7 @@ function NodeRow({ nodeNum, completionRate, isCurrent, isLocked, onPress, theme 
         <View style={styles.nodeCol}>
           <TrailNode state={state} color={theme.accent} pulseAnim={pulseAnim} />
           <Text style={[styles.nodeCaption, { color: captionColor }]}>
-            {isLocked ? `Week ${nodeNum}` : `Week ${nodeNum} · ${pct}%`}
+            {isLocked ? `Semana ${nodeNum}` : `Semana ${nodeNum} · ${pct}%`}
           </Text>
         </View>
       </TouchableOpacity>
@@ -179,7 +179,7 @@ export default function AscensionPath() {
       {/* Header */}
       <View style={[styles.header, { borderBottomColor: theme.accent + '30', paddingTop: insets.top + 10 }]}>
         <View style={styles.headerTop}>
-          <Text style={[styles.title, { color: theme.text }]}>Ascension path</Text>
+          <Text style={[styles.title, { color: theme.text }]}>Caminho da Ascensão</Text>
           <View style={[styles.weekBadge, { borderColor: theme.accent + '70', backgroundColor: theme.accent + '12' }]}>
             <CornerBrackets color={theme.accent + '70'} length={8} />
             <Text style={[styles.weekNum, { color: theme.accent }]}>{currentWeek}</Text>
@@ -194,7 +194,7 @@ export default function AscensionPath() {
             }]} />
           </View>
           <Text style={[styles.headerPct, { color: theme.textSecondary }]}>
-            {Math.round(overallRate * 100)}% avg
+            {Math.round(overallRate * 100)}% de média
           </Text>
         </View>
       </View>
@@ -270,7 +270,7 @@ export default function AscensionPath() {
             <TouchableOpacity activeOpacity={1} style={styles.modalInner}>
               <View style={styles.modalTopRow}>
                 <Text style={[styles.modalWeek, { color: theme.accent }]}>
-                  Week {selectedNode}
+                  Semana {selectedNode}
                 </Text>
                 <Text style={[styles.modalZone, { color: theme.textSecondary }]}>
                   {ZONE_LABELS[zoneIdx] ?? ''}
@@ -289,14 +289,14 @@ export default function AscensionPath() {
                   <Text style={[styles.modalStatVal, { color: theme.accent }]}>
                     {Math.round(selectedRate * 100)}%
                   </Text>
-                  <Text style={[styles.modalStatLabel, { color: theme.textSecondary }]}>Completion</Text>
+                  <Text style={[styles.modalStatLabel, { color: theme.textSecondary }]}>Conclusão</Text>
                 </View>
                 <View style={[styles.modalStatBox, { borderColor: theme.accent + '50' }]}>
                   <CornerBrackets color={theme.accent + '50'} />
                   <Text style={[styles.modalStatVal, { color: selectedNode === currentWeek ? theme.accent : theme.textSecondary }]}>
-                    {selectedNode === currentWeek ? 'Now' : selectedNode !== null && selectedNode > currentWeek ? 'Locked' : 'Done'}
+                    {selectedNode === currentWeek ? 'Agora' : selectedNode !== null && selectedNode > currentWeek ? 'Bloqueada' : 'Concluída'}
                   </Text>
-                  <Text style={[styles.modalStatLabel, { color: theme.textSecondary }]}>Status</Text>
+                  <Text style={[styles.modalStatLabel, { color: theme.textSecondary }]}>Situação</Text>
                 </View>
               </View>
 
@@ -305,7 +305,7 @@ export default function AscensionPath() {
                 onPress={() => setSelectedNode(null)}
               >
                 <CornerBrackets color={theme.accent + '70'} />
-                <Text style={[styles.modalCloseTxt, { color: theme.accent }]}>Close</Text>
+                <Text style={[styles.modalCloseTxt, { color: theme.accent }]}>Fechar</Text>
               </TouchableOpacity>
             </TouchableOpacity>
           </CornerFrame>

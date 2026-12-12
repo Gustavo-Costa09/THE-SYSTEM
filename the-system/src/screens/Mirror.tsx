@@ -31,6 +31,10 @@ const ATTRIBUTE_GLYPHS: Record<Attribute, GlyphName> = {
   Knowledge: 'gem',
 };
 
+const ATRIBUTO_ROTULO: Record<string, string> = {
+  Willpower: 'Vontade', Strength: 'Força', Vitality: 'Vitalidade', Knowledge: 'Conhecimento',
+};
+
 function computeMood(rate: number): MoodState {
   if (rate >= 0.9) return 'radiant';
   if (rate >= 0.6) return 'steady';
@@ -58,7 +62,7 @@ function StatBar({ label, glyph, progress, color }: {
           {progress.xpIntoLevel}/{progress.xpForLevel} XP
         </Text>
       </View>
-      <Text style={[statStyles.lvl, { color }]}>L{progress.level}</Text>
+      <Text style={[statStyles.lvl, { color }]}>Nv{progress.level}</Text>
     </View>
   );
 }
@@ -181,27 +185,27 @@ export default function Mirror() {
           <View style={[styles.moodBadge, { borderColor: theme.accent + '60', backgroundColor: theme.primary }]}>
             <CornerBrackets color={theme.accent + '60'} length={8} />
             <Text style={[styles.moodText, { color: theme.accent }]}>
-              {mood.charAt(0).toUpperCase() + mood.slice(1)}
+              {({ radiant: 'Radiante', steady: 'Estável', worn: 'Desgastado', broken: 'Alquebrado' } as Record<string, string>)[mood]}
             </Text>
           </View>
         </View>
 
         {/* Equipment */}
-        <SectionDivider title="Equipment" color={theme.accent} />
+        <SectionDivider title="Equipamento" color={theme.accent} />
         <View style={styles.equipRow}>
-          <EquipSlot label="Weapon" name={equippedWeapon?.name ?? 'None'} tier={equippedWeapon?.tier ?? 1} color={theme.accent} />
-          <EquipSlot label="Armor" name={equippedArmor?.name ?? 'None'} tier={equippedArmor?.tier ?? 1} color={theme.accent} />
-          <EquipSlot label="Crown" name={equippedCrown?.name ?? 'None'} tier={equippedCrown?.tier ?? 1} color={theme.accent} />
-          <EquipSlot label="Charm" name={equippedAccessory?.name ?? 'None'} tier={equippedAccessory?.tier ?? 1} color={theme.accent} />
+          <EquipSlot label="Arma" name={equippedWeapon?.name ?? 'Nenhum'} tier={equippedWeapon?.tier ?? 1} color={theme.accent} />
+          <EquipSlot label="Armadura" name={equippedArmor?.name ?? 'Nenhum'} tier={equippedArmor?.tier ?? 1} color={theme.accent} />
+          <EquipSlot label="Coroa" name={equippedCrown?.name ?? 'Nenhum'} tier={equippedCrown?.tier ?? 1} color={theme.accent} />
+          <EquipSlot label="Amuleto" name={equippedAccessory?.name ?? 'Nenhum'} tier={equippedAccessory?.tier ?? 1} color={theme.accent} />
         </View>
 
         {/* Stats */}
-        <SectionDivider title="Attributes" color={theme.accent} />
+        <SectionDivider title="Atributos" color={theme.accent} />
         <View style={styles.statsSection}>
           {ATTRIBUTES.map((attr) => (
             <StatBar
               key={attr}
-              label={attr}
+              label={ATRIBUTO_ROTULO[attr] ?? attr}
               glyph={ATTRIBUTE_GLYPHS[attr]}
               progress={attributes[attr]}
               color={theme.accent}
@@ -212,7 +216,7 @@ export default function Mirror() {
         {/* Titles */}
         {titles.length > 0 && (
           <>
-            <SectionDivider title="Titles" color={theme.accent} />
+            <SectionDivider title="Títulos" color={theme.accent} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.titlesRow} contentContainerStyle={styles.chipContent}>
               {titles.map((t) => (
                 <View key={t.id} style={[styles.titleChip, { borderColor: theme.accent + '70', backgroundColor: theme.accent + '10' }]}>
@@ -251,7 +255,7 @@ export default function Mirror() {
         {/* Backgrounds (tap to equip — changes app background) */}
         {backgrounds.length > 0 && (
           <>
-            <SectionDivider title="Backgrounds" color={theme.accent} />
+            <SectionDivider title="Cenários" color={theme.accent} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.titlesRow} contentContainerStyle={styles.chipContent}>
               {backgrounds.map((b) => (
                 <TouchableOpacity

@@ -28,7 +28,7 @@ export default function XPBar() {
   const nextLevelXP = getXpForLevel(hero.global_level + 1);
 
   let progress = 1;
-  let xpLabel = 'MAX';
+  let xpLabel = 'MÁX';
   if (nextLevelXP !== null) {
     const range = nextLevelXP - currentLevelXP;
     const earned = currentXP - currentLevelXP;
@@ -44,7 +44,7 @@ export default function XPBar() {
         {/* Level badge */}
         <View style={[styles.levelBadge, { borderColor: theme.accent + 'aa' }]}>
           <CornerBrackets color={theme.accent + 'aa'} length={8} />
-          <Text style={[styles.lvlLabel, { color: theme.textSecondary }]}>LVL</Text>
+          <Text style={[styles.lvlLabel, { color: theme.textSecondary }]}>NÍV</Text>
           <Text style={[styles.lvlNum, { color: theme.accent }]}>{hero.global_level}</Text>
         </View>
 

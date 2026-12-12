@@ -12,12 +12,12 @@ import { FONTS } from '../theme/typography';
 const { width, height } = Dimensions.get('window');
 
 const FRAMES = [
-  { title: 'FRAME I', text: 'THE SYSTEM HAS RENDERED\nITS VERDICT.', scene: 'standing' },
-  { title: 'FRAME II', text: 'SIX MONTHS.\nNOT A SINGLE DAY WASTED.', scene: 'light_descends' },
-  { title: 'FRAME III', text: 'THE IRON TEMPLE\nHAS MADE YOU UNBREAKABLE.', scene: 'wings_spread' },
-  { title: 'FRAME IV', text: 'SILENCE HAS BEEN HELD.\nTHE MIND IS SOVEREIGN.', scene: 'crown_descends' },
-  { title: 'FRAME V', text: 'YOU ARE NO LONGER\nWHO YOU WERE.', scene: 'full_glow' },
-  { title: 'FRAME VI', text: 'RAYNALD ARVAN LIM.\nYOU ARE TRANSCENDENT.', scene: 'transcendent' },
+  { title: 'QUADRO I', text: 'O SISTEMA PROFERIU\nO SEU VEREDITO.', scene: 'standing' },
+  { title: 'QUADRO II', text: 'SEIS MESES.\nNEM UM ÚNICO DIA DESPERDIÇADO.', scene: 'light_descends' },
+  { title: 'QUADRO III', text: 'O TEMPLO DE FERRO\nO TORNOU INQUEBRÁVEL.', scene: 'wings_spread' },
+  { title: 'QUADRO IV', text: 'O SILÊNCIO FOI MANTIDO.\nA MENTE É SOBERANA.', scene: 'crown_descends' },
+  { title: 'QUADRO V', text: 'VOCÊ JÁ NÃO É MAIS\nQUEM FOI.', scene: 'full_glow' },
+  { title: 'QUADRO VI', text: '{NOME}.\nVOCÊ É TRANSCENDENTE.', scene: 'transcendent' },
 ];
 
 function SceneStanding() {
@@ -116,7 +116,8 @@ const SCENE_COMPONENTS = [
 
 export default function SRankCutscene() {
   const navigation = useNavigation<{ goBack: () => void }>();
-  const { refresh } = useSystemStore();
+  const { refresh, hero } = useSystemStore();
+  const heroName = (hero?.name ?? '').toUpperCase();
   const [frameIndex, setFrameIndex] = useState(0);
   const [finished, setFinished] = useState(false);
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -158,15 +159,15 @@ export default function SRankCutscene() {
     return (
       <View style={styles.container}>
         <Animated.View style={[styles.content, { opacity: glowAnim }]}>
-          <Text style={styles.finalTitle}>S-RANK</Text>
-          <Text style={styles.finalSubtitle}>THE TRANSCENDENT</Text>
+          <Text style={styles.finalTitle}>POSTO S</Text>
+          <Text style={styles.finalSubtitle}>O TRANSCENDENTE</Text>
         </Animated.View>
         <Text style={styles.finalText}>
-          {'RAYNALD ARVAN LIM.\nTHE SYSTEM HAS RENDERED ITS VERDICT.\nYOU ARE TRANSCENDENT.'}
+          {`${heroName}.\nO SISTEMA PROFERIU O SEU VEREDITO.\nVOCÊ É TRANSCENDENTE.`}
         </Text>
         <TouchableOpacity style={styles.completeBtn} onPress={handleComplete}>
           <CornerBrackets color="#ffd700" />
-          <Text style={styles.completeBtnText}>Accept your destiny</Text>
+          <Text style={styles.completeBtnText}>Aceitar o seu destino</Text>
         </TouchableOpacity>
       </View>
     );
@@ -179,9 +180,9 @@ export default function SRankCutscene() {
         <View style={styles.sceneArea}>
           <SceneComponent />
         </View>
-        <Text style={styles.frameText}>{frame.text}</Text>
+        <Text style={styles.frameText}>{frame.text.replace('{NOME}', heroName)}</Text>
         <Text style={styles.tapHint}>
-          {frameIndex < FRAMES.length - 1 ? 'Tap to continue' : 'Tap to finish'}
+          {frameIndex < FRAMES.length - 1 ? 'Toque para continuar' : 'Toque para concluir'}
         </Text>
         <View style={styles.dotRow}>
           {FRAMES.map((_, i) => (

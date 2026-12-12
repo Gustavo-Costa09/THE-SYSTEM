@@ -183,7 +183,7 @@ function MainTabs() {
         name="CommandHall"
         component={CommandHall}
         options={{
-          tabBarLabel: 'Command',
+          tabBarLabel: 'Comando',
           tabBarIcon: ({ focused, color }) => <IconCommand color={color} focused={focused} />,
         }}
       />
@@ -191,7 +191,7 @@ function MainTabs() {
         name="AscensionPath"
         component={AscensionPath}
         options={{
-          tabBarLabel: 'Ascend',
+          tabBarLabel: 'Ascender',
           tabBarIcon: ({ focused, color }) => <IconAscend color={color} focused={focused} />,
         }}
       />
@@ -199,7 +199,7 @@ function MainTabs() {
         name="Mirror"
         component={Mirror}
         options={{
-          tabBarLabel: 'Mirror',
+          tabBarLabel: 'Espelho',
           tabBarIcon: ({ focused, color }) => <IconMirror color={color} focused={focused} />,
         }}
       />
@@ -207,7 +207,7 @@ function MainTabs() {
         name="Codex"
         component={Codex}
         options={{
-          tabBarLabel: 'Codex',
+          tabBarLabel: 'Códice',
           tabBarIcon: ({ focused, color }) => <IconCodex color={color} focused={focused} />,
         }}
       />
@@ -215,7 +215,7 @@ function MainTabs() {
         name="Archive"
         component={Archive}
         options={{
-          tabBarLabel: 'Archive',
+          tabBarLabel: 'Arquivo',
           tabBarIcon: ({ focused, color }) => <IconArchive color={color} focused={focused} />,
         }}
       />
@@ -230,11 +230,11 @@ export default function AppNavigator() {
   if (!initialized) {
     return (
       <View style={styles.loading}>
-        <Text style={styles.loadingTitle}>THE SYSTEM</Text>
+        <Text style={styles.loadingTitle}>O SISTEMA</Text>
         <View style={styles.loadingBar}>
           <View style={styles.loadingFill} />
         </View>
-        <Text style={styles.loadingSub}>Initializing…</Text>
+        <Text style={styles.loadingSub}>Inicializando…</Text>
       </View>
     );
   }
