@@ -78,7 +78,7 @@ public class ShieldModule extends ReactContextBaseJavaModule {
             intent.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, adminComponent);
             intent.putExtra(
                 DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                "Required for Shield Protocol to lock your screen."
+                "Necess\u00e1rio para o Protocolo do Escudo bloquear a sua tela."
             );
             intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
             reactContext.startActivity(intent);

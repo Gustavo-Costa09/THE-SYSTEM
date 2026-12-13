@@ -17,6 +17,6 @@ public class DeviceAdminReceiver extends android.app.admin.DeviceAdminReceiver {
 
     @Override
     public CharSequence onDisableRequested(Context context, Intent intent) {
-        return "Disabling Shield Protocol will remove screen lock capability.";
+        return "Desativar o Protocolo do Escudo remover\u00e1 a capacidade de bloquear a tela.";
     }
 }

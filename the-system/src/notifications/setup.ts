@@ -21,7 +21,7 @@ export function configureNotificationHandler(): void {
 async function ensureChannel(): Promise<void> {
   if (Platform.OS !== 'android') return;
   await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-    name: 'System Mandates',
+    name: 'Mandatos do Sistema',
     importance: Notifications.AndroidImportance.MAX,
     lightColor: ACCENT,
     lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
@@ -34,12 +34,12 @@ async function ensureCategory(): Promise<void> {
   await Notifications.setNotificationCategoryAsync(CATEGORY_ID, [
     {
       identifier: 'OPEN',
-      buttonTitle: 'ENTER THE SYSTEM',
+      buttonTitle: 'ENTRAR NO SISTEMA',
       options: { opensAppToForeground: true },
     },
     {
       identifier: 'ACK',
-      buttonTitle: "I'M ON IT",
+      buttonTitle: 'ESTOU NISSO',
       options: { opensAppToForeground: true },
     },
   ]);

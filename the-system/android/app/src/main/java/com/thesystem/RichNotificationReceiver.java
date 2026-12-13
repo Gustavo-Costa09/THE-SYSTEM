@@ -52,7 +52,7 @@ public class RichNotificationReceiver extends BroadcastReceiver {
 
         NotificationCompat.Builder b = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(smallIconId)
-                .setContentTitle(title != null ? title : "THE SYSTEM")
+                .setContentTitle(title != null ? title : "O SISTEMA")
                 .setContentText(body)
                 .setColor(ACCENT)
                 .setColorized(true)
@@ -60,8 +60,8 @@ public class RichNotificationReceiver extends BroadcastReceiver {
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setContentIntent(contentPi)
-                .addAction(0, "Enter the System", contentPi)
-                .addAction(0, "I'm on it", contentPi);
+                .addAction(0, "Entrar no Sistema", contentPi)
+                .addAction(0, "Estou nisso", contentPi);
 
         // Large icon = the player's transparent avatar (system masks it into the
         // round large-icon slot). Falls back to the launcher icon.
@@ -92,7 +92,7 @@ public class RichNotificationReceiver extends BroadcastReceiver {
         if (nm == null) return;
         if (nm.getNotificationChannel(CHANNEL_ID) != null) return;
         NotificationChannel ch = new NotificationChannel(
-                CHANNEL_ID, "System Mandates", NotificationManager.IMPORTANCE_HIGH);
+                CHANNEL_ID, "Mandatos do Sistema", NotificationManager.IMPORTANCE_HIGH);
         ch.setLightColor(ACCENT);
         ch.enableVibration(true);
         ch.setVibrationPattern(new long[]{0, 250, 120, 250});
